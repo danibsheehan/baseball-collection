@@ -263,7 +263,11 @@ someone asked for, reviewed before it ships.
   merge.
 - **PR guide** ([`pr-guide.yml`](.github/workflows/pr-guide.yml)) — scaffolds an empty PR
   description, posts a sticky checklist/reviewer-focus comment, and applies path-based labels
-  (same-repo PRs only).
+  (same-repo PRs only). Runs on `pull_request_target`, which GitHub blocks on public repos by
+  default (since Dec 2, 2026), so a repo Actions policy (Settings → Actions → General, scoped to
+  `pr-guide.yml` only, no actor restriction so Dependabot still works) allows it; that setting
+  lives outside git. If PR guide shows `startup_failure`, check the policy first. It's safe
+  because the workflow checks out the base SHA and never runs PR code — keep it that way.
 - **Cross-repo, read-only**: a scheduled Claude Code routine, defined in
   [`danibsheehan/portfolio-automation`](https://github.com/danibsheehan/portfolio-automation)'s
   [`weekly-project-update`](https://github.com/danibsheehan/portfolio-automation/blob/main/.claude/skills/weekly-project-update/SKILL.md)

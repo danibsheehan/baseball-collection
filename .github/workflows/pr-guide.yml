@@ -1,4 +1,10 @@
 # Sticky PR guide comment + path labels. Non-blocking; separate from verify.
+# Uses pull_request_target, which GitHub blocks on public repos by default (since
+# Dec 2, 2026). A repo Actions policy (Settings -> Actions -> General) allows that event
+# for this exact file path only. Renaming or moving this file silently breaks it
+# (startup_failure) until the policy is updated. Safe because the shared workflow
+# only runs for same-repo PRs, checks out the base SHA, and never executes PR code;
+# keep it that way.
 name: PR guide
 
 on:
